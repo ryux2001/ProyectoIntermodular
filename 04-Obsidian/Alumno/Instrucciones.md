@@ -1,0 +1,2 @@
+- Se debe mantener todo estructurado y organizado
+- Se debe documentar resumidamente las acciones en la carpeta 04-Obsidian

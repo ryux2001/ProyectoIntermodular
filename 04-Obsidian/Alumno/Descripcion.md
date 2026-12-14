@@ -1,0 +1,1 @@
+Este proyecto se trata de mi proyecto intermodular, se trata de una foodtruck, somo varios grupos, marketing, admin y DAM, nos centraremos mi compañero y yo mas que todo de la parte de la aplicacion  y web
