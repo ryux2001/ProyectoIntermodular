@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tomar X Mundo — Sistema de Diseño (Design System)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Colores corporativos */
+  --blue: #226982;
+  --blue-dark: #194f63;
+  --blue-soft: #eef7f9;
+  --coral: #E14040;
+  --coral-dark: #c43030;
+  --coral-soft: #fff0ee;
+  --sky: #C2EAF3;
+
+  /* Neutros y superficies */
+  --ink: #263238;
+  --muted: #5c6d75;
+  --disabled-bg: #edf2f4;
+  --disabled-text: #9aa8ae;
+  --paper: #f7fbfc;
+  --white: #ffffff;
+  --line: #dce9ed;
+
+  /* Semánticos (Confirmación y Error) */
+  --success: #22C55E;
+  --success-dark: #16803d;
+  --success-soft: #ecfdf3;
+  --error: #EF4444;
+  --error-soft: #fef2f2;
+
+  /* Sombras y radios */
+  --shadow-sm: 0 6px 18px rgba(34, 105, 130, 0.06);
+  --shadow-md: 0 16px 38px rgba(34, 105, 130, 0.12);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  line-height: 1.55;
+}
+h1, h2, h3, h4, .font-display {
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: auto;
+  padding: 28px 24px 80px;
+}
+
+/* Cabecera */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 8px 0 26px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-logo {
+  display: block;
+  width: 145px;
+  height: auto;
+  max-height: 72px;
+  object-fit: contain;
+}
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--sky);
+  padding: 8px 14px;
+  border-radius: 99px;
+}
+
+/* Índice rápido de componentes */
+.toc {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin-bottom: 34px;
+  box-shadow: var(--shadow-sm);
+}
+.toc-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+}
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.toc-links a {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 99px;
+  transition: all 0.15s;
+}
+.toc-links a:hover {
+  background: var(--sky);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* Secciones */
+.ds-section {
+  margin-top: 46px;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--sky);
+}
+.section-head h2 {
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  margin: 0;
+  color: var(--blue);
+}
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Contenedor de cada componente con ID visible */
+.comp-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.comp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+.comp-id {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--blue);
+  color: var(--white);
+  padding: 3px 9px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+.comp-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.comp-state-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--paper);
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+}
+.comp-desc {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* =========================================================
+   0. TOKENS (COLORES SEMÁNTICOS Y TIPOGRAFÍA)
+   ========================================================= */
+.token-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.token-swatch {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.token-color { height: 64px; }
+.token-info { padding: 10px 12px; }
+.token-info strong { display: block; font-size: 12px; }
+.token-info code { font-size: 11px; color: var(--muted); }
+
+/* =========================================================
+   1. BOTONES (COMP-01 a COMP-04)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+/* Principal */
+.btn-primary {
+  background: var(--coral);
+  color: var(--white);
+  box-shadow: 0 6px 14px rgba(225, 64, 64, 0.22);
+}
+.btn-primary:hover, .btn-primary.is-hover {
+  background: var(--coral-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgba(225, 64, 64, 0.2);
+}
+.btn-primary:active, .btn-primary.is-pressed {
+  background: #a82424;
+  transform: translateY(1px) scale(0.98);
+  box-shadow: none;
+}
+.btn-primary:disabled, .btn-primary.is-disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secundario */
+.btn-secondary {
+  background: var(--white);
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.btn-secondary:hover, .btn-secondary.is-hover {
+  background: var(--blue-soft);
+  box-shadow: 0 0 0 4px rgba(34, 105, 130, 0.14);
+}
+.btn-secondary:active, .btn-secondary.is-pressed {
+  background: var(--sky);
+  transform: scale(0.98);
+}
+.btn-secondary:disabled, .btn-secondary.is-disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+/* Destructivo */
+.btn-destructive {
+  background: var(--error-soft);
+  color: var(--error);
+  border-color: var(--error);
+}
+.btn-destructive:hover {
+  background: var(--error);
+  color: var(--white);
+}
+.btn-destructive:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   2. FORMULARIOS Y SELECTORES (COMP-05 a COMP-10)
+   ========================================================= */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.input-control, .select-control {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid #cbd9de;
+  border-radius: 11px;
+  outline: none;
+  transition: all 0.15s;
+}
+.input-control::placeholder { color: #8fa0a7; }
+.input-control:focus, .input-control.is-focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(34, 105, 130, 0.16);
+}
+.input-control.is-error {
+  border-color: var(--error);
+  background: var(--error-soft);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+.input-control:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+.field-help {
+  font-size: 11px;
+  color: var(--muted);
+}
+.field-help.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.choice-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.choice-item.is-selected {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  font-weight: 600;
+}
+.choice-item.is-disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+.choice-item input {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+}
+
+/* =========================================================
+   3. TARJETAS - INCLUYE TARJETA DE PASAPORTE (COMP-11 a COMP-13)
+   ========================================================= */
+/* COMP-11: Tarjeta del Pasaporte Gastronómico */
+.passport-card {
+  background: linear-gradient(155deg, var(--blue) 0%, #174c60 100%);
+  color: var(--white);
+  border-radius: 22px;
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.passport-card::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 2px dashed rgba(194, 234, 243, 0.25);
+  right: -70px;
+  top: -70px;
+  pointer-events: none;
+}
+.passport-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.passport-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sky);
+  display: block;
+}
+.passport-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 2px 0 0;
+  letter-spacing: -0.4px;
+}
+.passport-code {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(194, 234, 243, 0.35);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sky);
+}
+.passport-progress-wrap {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.passport-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.passport-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.passport-bar-fill {
+  height: 100%;
+  width: 60%;
+  background: var(--coral);
+  border-radius: 99px;
+}
+.stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.stamp {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(194, 234, 243, 0.45);
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+  transition: transform 0.15s;
+}
+.stamp.earned {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--sky);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+}
+.stamp.locked {
+  border-style: dashed;
+  opacity: 0.65;
+}
+.stamp-flag {
+  font-size: 24px;
+  display: block;
+  line-height: 1.1;
+}
+.stamp-country {
+  font-size: 11px;
+  font-weight: 700;
+  display: block;
+  margin-top: 4px;
+}
+.stamp-date {
+  font-size: 9px;
+  color: var(--blue);
+  font-weight: 700;
+  display: block;
+  margin-top: 2px;
+}
+.stamp.locked .stamp-date {
+  color: var(--sky);
+}
+.passport-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.passport-reward {
+  font-size: 11px;
+  color: var(--sky);
+}
+.passport-btn {
+  background: var(--coral);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* COMP-12: Tarjeta de Plato / Experiencia */
+.dish-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--white);
+}
+.dish-media {
+  height: 130px;
+  background: linear-gradient(135deg, #f7b76b, #e66a4d 55%, #a63f32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54px;
+  position: relative;
+}
+.dish-country-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.dish-body {
+  padding: 16px;
+}
+.dish-body h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.dish-body p {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dish-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dish-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* COMP-13: Tarjetas de Alerta / Feedback */
+.alert-card {
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.alert-card.success {
+  background: var(--success-soft);
+  border: 1px solid #a7f3d0;
+  color: var(--success-dark);
+}
+.alert-card.error {
+  background: var(--error-soft);
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+.alert-card.info {
+  background: var(--sky);
+  border: 1px solid #9dd9e6;
+  color: var(--blue-dark);
+}
+
+/* =========================================================
+   4. MENÚS Y NAVEGACIÓN (COMP-14 a COMP-16)
+   ========================================================= */
+.bottom-nav-demo {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px 8px;
+  box-shadow: var(--shadow-sm);
+}
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.nav-tab.is-active {
+  background: var(--sky);
+  color: var(--blue);
+  font-weight: 700;
+}
+.nav-tab-icon { font-size: 18px; }
+
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip.is-selected {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+}
+.chip.is-disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.app-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--blue);
+  color: var(--white);
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+.app-header-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+/* =========================================================
+   5. INDICADORES, PROGRESO Y TABLAS (COMP-17 a COMP-19)
+   ========================================================= */
+.badges-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge-coral { background: var(--coral-soft); color: var(--coral); }
+.badge-blue { background: var(--sky); color: var(--blue); }
+.badge-success { background: var(--success-soft); color: var(--success-dark); }
+.badge-neutral { background: var(--disabled-bg); color: var(--muted); }
+
+.progress-block { margin-bottom: 14px; }
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.progress-track {
+  height: 10px;
+  background: var(--disabled-bg);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 99px;
+}
+.progress-fill.coral { background: var(--coral); }
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ds-table th {
+  text-align: left;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--sky);
+}
+.ds-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ds-table tr:last-child td { border-bottom: none; }
+
+/* =========================================================
+   6. VENTANA EMERGENTE / MODAL (COMP-20)
+   ========================================================= */
+.modal-preview-stage {
+  background: rgba(38, 50, 56, 0.72);
+  border-radius: 18px;
+  padding: 28px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal-box {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.25);
+}
+.modal-emoji {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--sky);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  margin: 0 auto 12px;
+}
+.modal-box h4 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: var(--blue);
+}
+.modal-box p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Modal interactivo real */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 42, 49, 0.65);
+  z-index: 999;
+  place-items: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: grid; }
+
+footer {
+  margin-top: 52px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .token-row { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .grid-2, .grid-4 { grid-template-columns: 1fr; }
+  .token-row { grid-template-columns: repeat(2, 1fr); }
+  .stamps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="data:image/webp;base64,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" alt="Logotipo ATXM de A Tomar X Mundo">
+    </div>
+    <div class="tag">Sistema de Diseño · Catálogo UI</div>
+  </header>
+
+  <!-- ÍNDICE DE IDENTIFICADORES -->
+  <nav class="toc" aria-label="Índice de componentes">
+    <p class="toc-title">Mapa rápido de componentes (IDs para revisión)</p>
+    <div class="toc-links">
+      <a href="#tokens">Tokens y Tipografía</a>
+      <a href="#botones">COMP-01 a 04 · Botones</a>
+      <a href="#formularios">COMP-05 a 10 · Formularios</a>
+      <a href="#tarjetas">COMP-11 a 13 · Pasaporte y Tarjetas</a>
+      <a href="#navegacion">COMP-14 a 16 · Menús y Filtros</a>
+      <a href="#datos">COMP-17 a 19 · Badges, Progreso y Tabla</a>
+      <a href="#modales">COMP-20 · Modal Emergente</a>
+    </div>
+  </nav>
+
+  <!-- 0. TOKENS COMPLEMENTARIOS -->
+  <section class="ds-section" id="tokens">
+    <div class="section-head">
+      <h2>0. Tokens Base (Paleta Semántica y Escala Tipográfica)</h2>
+      <p>Completando los requisitos de color de estado, tamaños y grosores</p>
+    </div>
+
+    <div class="token-row">
+      <div class="token-swatch"><div class="token-color" style="background:#226982"></div><div class="token-info"><strong>Primario</strong><code>#226982</code></div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#E14040"></div><div class="token-info"><strong>Acento</strong><code>#E14040</code></div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#C2EAF3"></div><div class="token-info"><strong>Apoyo / Superficie</strong><code>#C2EAF3</code></div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#263238"></div><div class="token-info"><strong>Texto / Tinta</strong><code>#263238</code></div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#22C55E"></div><div class="token-info"><strong>Confirmación</strong><code>#22C55E</code></div></div>
+      <div class="token-swatch"><div class="token-color" style="background:#EF4444"></div><div class="token-info"><strong>Error</strong><code>#EF4444</code></div></div>
+    </div>
+
+    <div class="comp-box" style="margin-top:16px">
+      <div class="comp-header">
+        <div><span class="comp-id">TOKEN-TYPE</span> <span class="comp-name">Jerarquía Tipográfica (Poppins &amp; Inter · Licencia OFL)</span></div>
+        <span class="comp-state-tag">Escala oficial</span>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div style="font:800 28px/1.15 Poppins,sans-serif;color:var(--blue)">H1 · Título Principal — Poppins ExtraBold (800) · 28px–48px</div>
+        <div style="font:700 20px/1.25 Poppins,sans-serif;color:var(--ink)">H2 · Subtítulo de Sección / Tarjeta — Poppins Bold (700) · 20px–24px</div>
+        <div style="font:400 15px/1.55 Inter,sans-serif;color:var(--ink)">Cuerpo de texto e información de platos — Inter Regular (400) · 14px–16px</div>
+        <div style="font:700 14px/1 Inter,sans-serif;color:var(--coral)">Texto de botones y etiquetas destacadas — Inter Bold (700) · 12px–14px</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. BOTONES -->
+  <section class="ds-section" id="botones">
+    <div class="section-head">
+      <h2>1. Botones y Estados de Interacción</h2>
+      <p>Estados: Normal, Foco/Hover, Pulsado y Deshabilitado</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-01</span>
+          <span class="comp-state-tag">Normal</span>
+        </div>
+        <button class="btn btn-primary" type="button">Pedir ahora</button>
+        <p class="comp-desc"><strong>Botón Principal:</strong> Acción clave de conversión (Rojo coral).</p>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-01B</span>
+          <span class="comp-state-tag">Foco / Hover</span>
+        </div>
+        <button class="btn btn-primary is-hover" type="button">Pedir ahora</button>
+        <p class="comp-desc"><strong>Estado Foco:</strong> Anillo exterior de contraste para accesibilidad.</p>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-01C</span>
+          <span class="comp-state-tag">Pulsado</span>
+        </div>
+        <button class="btn btn-primary is-pressed" type="button">Procesando...</button>
+        <p class="comp-desc"><strong>Estado Pulsado:</strong> Feedback táctil inmediato al hacer clic.</p>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-01D</span>
+          <span class="comp-state-tag">Deshabilitado</span>
+        </div>
+        <button class="btn btn-primary is-disabled" type="button" disabled>No disponible</button>
+        <p class="comp-desc"><strong>Estado Deshabilitado:</strong> Sin sombra ni interacción permitida.</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px">
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-02</span>
+          <span class="comp-state-tag">Normal / Hover</span>
+        </div>
+        <button class="btn btn-secondary" type="button">Ver ingredientes</button>
+        <p class="comp-desc"><strong>Botón Secundario:</strong> Acciones complementarias en Azul petróleo.</p>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-03</span>
+          <span class="comp-state-tag">Destructivo</span>
+        </div>
+        <button class="btn btn-destructive" type="button">Eliminar del pedido</button>
+        <p class="comp-desc"><strong>Botón Destructivo:</strong> Acciones irreversibles o de borrado.</p>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-04</span>
+          <span class="comp-state-tag">Sec. Deshabilitado</span>
+        </div>
+        <button class="btn btn-secondary is-disabled" type="button" disabled>Canjear recompensa</button>
+        <p class="comp-desc"><strong>Secundario Deshabilitado:</strong> Bloqueado hasta cumplir requisitos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FORMULARIOS Y SELECTORES -->
+  <section class="ds-section" id="formularios">
+    <div class="section-head">
+      <h2>2. Campos de Formulario y Selectores</h2>
+      <p>Validación visual y estados de entrada de datos</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-05</span>
+          <span class="comp-state-tag">Normal</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-normal">Nombre del viajero</label>
+          <input id="inp-normal" class="input-control" type="text" placeholder="Ej. Laura Martínez">
+          <span class="field-help">Aparecerá impreso en tu pasaporte gastronómico.</span>
+        </div>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-06</span>
+          <span class="comp-state-tag">Foco Activo</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-focus">Código promocional</label>
+          <input id="inp-focus" class="input-control is-focus" type="text" value="MUNDO2026">
+          <span class="field-help">Borde Azul petróleo con halo de enfoque.</span>
+        </div>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-07</span>
+          <span class="comp-state-tag">Estado Error</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-error">Correo electrónico</label>
+          <input id="inp-error" class="input-control is-error" type="email" value="usuario@dominio">
+          <span class="field-help error">⚠ Introduce un correo electrónico válido (ej. nombre@correo.com).</span>
+        </div>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-08</span>
+          <span class="comp-state-tag">Deshabilitado</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inp-disabled">ID de Pasaporte</label>
+          <input id="inp-disabled" class="input-control" type="text" value="ATXM-00482-ES" disabled>
+          <span class="field-help">Campo de solo lectura asignado automáticamente.</span>
+        </div>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-09</span>
+          <span class="comp-state-tag">Selector / Dropdown</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sel-pais">Destino gastronómico</label>
+          <select id="sel-pais" class="select-control">
+            <option>🇲🇽 México — Semana actual</option>
+            <option>🇯🇵 Japón — Próxima parada</option>
+            <option>🇮🇹 Italia — Clásicos</option>
+            <option>🇲🇦 Marruecos — Especias</option>
+          </select>
+          <span class="field-help">Selector desplegable nativo estilizado.</span>
+        </div>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-10</span>
+          <span class="comp-state-tag">Checkbox / Radio</span>
+        </div>
+        <div class="choice-list">
+          <label class="choice-item is-selected">
+            <input type="checkbox" checked> Opción seleccionada (Sin gluten)
+          </label>
+          <label class="choice-item">
+            <input type="checkbox"> Opción normal (Incluir cubiertos)
+          </label>
+          <label class="choice-item is-disabled">
+            <input type="checkbox" disabled> Opción deshabilitada (No disponible)
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TARJETAS (PASAPORTE GASTRONÓMICO Y PLATOS) -->
+  <section class="ds-section" id="tarjetas">
+    <div class="section-head">
+      <h2>3. Tarjetas (Cards): Pasaporte Gastronómico y Catálogo</h2>
+      <p>Contenedores principales de información y gamificación</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- COMP-11: TARJETA DEL PASAPORTE GASTRONÓMICO -->
+      <div class="comp-box">
+        <div class="comp-header">
+          <div><span class="comp-id">COMP-11</span> <span class="comp-name">Tarjeta del Pasaporte Gastronómico</span></div>
+          <span class="comp-state-tag">Componente clave</span>
+        </div>
+
+        <article class="passport-card">
+          <div class="passport-top">
+            <div>
+              <span class="passport-kicker">Pasaporte Oficial · ATXM</span>
+              <h3 class="passport-title">Explorador Culinario</h3>
+            </div>
+            <span class="passport-code">Nº ATXM-842</span>
+          </div>
+
+          <div class="passport-progress-wrap">
+            <div class="passport-progress-meta">
+              <span>Sellos coleccionados</span>
+              <span>6 / 10 países</span>
+            </div>
+            <div class="passport-bar">
+              <div class="passport-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="stamps-grid">
+            <div class="stamp earned">
+              <span class="stamp-flag">🇲🇽</span>
+              <span class="stamp-country">México</span>
+              <span class="stamp-date">✓ 14 OCT</span>
+            </div>
+            <div class="stamp earned">
+              <span class="stamp-flag">🇯🇵</span>
+              <span class="stamp-country">Japón</span>
+              <span class="stamp-date">✓ 02 NOV</span>
+            </div>
+            <div class="stamp earned">
+              <span class="stamp-flag">🇮🇹</span>
+              <span class="stamp-country">Italia</span>
+              <span class="stamp-date">✓ 19 NOV</span>
+            </div>
+            <div class="stamp locked">
+              <span class="stamp-flag">🇮🇳</span>
+              <span class="stamp-country">India</span>
+              <span class="stamp-date">PENDIENTE</span>
+            </div>
+          </div>
+
+          <div class="passport-footer">
+            <span class="passport-reward">🎁 4 sellos más para menú gratis</span>
+            <button class="passport-btn" type="button" onclick="openModal()">Ver mis sellos</button>
+          </div>
+        </article>
+        <p class="comp-desc">Diferencia visualmente los sellos obtenidos (tarjeta blanca elevada con fecha) frente a los pendientes (borde discontinuo).</p>
+      </div>
+
+      <!-- COMP-12 y COMP-13 -->
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="comp-box">
+          <div class="comp-header">
+            <div><span class="comp-id">COMP-12</span> <span class="comp-name">Tarjeta de Plato / Destino</span></div>
+            <span class="comp-state-tag">Normal</span>
+          </div>
+          <article class="dish-card">
+            <div class="dish-media">
+              <span class="dish-country-badge">🇲🇽 MÉXICO</span>
+              🌮
+            </div>
+            <div class="dish-body">
+              <h4>Tacos al Pastor Artesanales</h4>
+              <p>Tortilla de maíz nixtamalizado, cerdo adobado, piña asada y cilantro fresco.</p>
+              <div class="dish-bottom">
+                <span class="dish-price">11,50 €</span>
+                <button class="btn btn-primary" style="width:auto;padding:9px 16px" type="button">+ Añadir</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="comp-box">
+          <div class="comp-header">
+            <div><span class="comp-id">COMP-13</span> <span class="comp-name">Tarjetas de Notificación / Estado</span></div>
+            <span class="comp-state-tag">Confirmación / Error</span>
+          </div>
+          <div class="alert-card success">
+            <span>✅</span>
+            <div><strong>¡Sello desbloqueado!</strong> Has añadido el sello de México a tu pasaporte gastronómico.</div>
+          </div>
+          <div class="alert-card error" style="margin-bottom:0">
+            <span>⛔</span>
+            <div><strong>Error de conexión:</strong> No se pudo validar el código del restaurante. Inténtalo de nuevo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MENÚS Y NAVEGACIÓN -->
+  <section class="ds-section" id="navegacion">
+    <div class="section-head">
+      <h2>4. Menús, Barras de Navegación y Filtros</h2>
+      <p>Componentes de orientación y filtrado rápido</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-14</span>
+          <span class="comp-state-tag">Tab Bar Móvil</span>
+        </div>
+        <nav class="bottom-nav-demo" aria-label="Navegación inferior">
+          <div class="nav-tab is-active"><span class="nav-tab-icon">⌂</span>Inicio</div>
+          <div class="nav-tab"><span class="nav-tab-icon">⌕</span>Explorar</div>
+          <div class="nav-tab"><span class="nav-tab-icon">▣</span>Pasaporte</div>
+          <div class="nav-tab"><span class="nav-tab-icon">☺</span>Perfil</div>
+        </nav>
+        <p class="comp-desc"><strong>Menú inferior:</strong> Estado activo resaltado con fondo Azul claro (<code>#C2EAF3</code>).</p>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-15</span>
+          <span class="comp-state-tag">Chips de Filtro</span>
+        </div>
+        <div class="chips-row">
+          <span class="chip is-selected">Todos (12)</span>
+          <span class="chip">América</span>
+          <span class="chip">Asia</span>
+          <span class="chip is-disabled">Oceanía (Pronto)</span>
+        </div>
+        <p class="comp-desc"><strong>Filtros de categoría:</strong> Estados seleccionado, normal y deshabilitado.</p>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <span class="comp-id">COMP-16</span>
+          <span class="comp-state-tag">Top App Bar</span>
+        </div>
+        <div class="app-header-bar">
+          <span class="app-header-title">ATXM · Ruta Semanal</span>
+          <div class="app-header-actions">
+            <span class="icon-circle">🔔</span>
+            <span class="icon-circle">🛒</span>
+          </div>
+        </div>
+        <p class="comp-desc"><strong>Cabecera superior:</strong> Identifica la sección actual y accesos globales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INDICADORES, PROGRESO Y TABLAS -->
+  <section class="ds-section" id="datos">
+    <div class="section-head">
+      <h2>5. Indicadores, Barras de Progreso y Tablas</h2>
+      <p>Visualización estructurada de datos y estado</p>
+    </div>
+
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="comp-box">
+          <div class="comp-header">
+            <span class="comp-id">COMP-17</span>
+            <span class="comp-state-tag">Badges / Etiquetas</span>
+          </div>
+          <div class="badges-wrap">
+            <span class="badge badge-coral">🔥 DESTINO DE LA SEMANA</span>
+            <span class="badge badge-blue">🛂 +1 SELLO PASAPORTE</span>
+            <span class="badge badge-success">✓ COMPLETADO</span>
+            <span class="badge badge-neutral">AGOTADO</span>
+          </div>
+          <p class="comp-desc">Indicadores breves de estado, gamificación o disponibilidad.</p>
+        </div>
+
+        <div class="comp-box">
+          <div class="comp-header">
+            <span class="comp-id">COMP-18</span>
+            <span class="comp-state-tag">Barras de Progreso</span>
+          </div>
+          <div class="progress-block">
+            <div class="progress-label"><span>Nivel Viajero: Gourmet</span><span>60%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:60%"></div></div>
+          </div>
+          <div class="progress-block" style="margin-bottom:0">
+            <div class="progress-label"><span>Preparación del pedido</span><span>85%</span></div>
+            <div class="progress-track"><div class="progress-fill coral" style="width:85%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-box">
+        <div class="comp-header">
+          <div><span class="comp-id">COMP-19</span> <span class="comp-name">Tabla de Historial de Sellos</span></div>
+          <span class="comp-state-tag">Datos estructurados</span>
+        </div>
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th>País</th>
+              <th>Plato degustado</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🇲🇽 México</strong></td>
+              <td>Tacos al Pastor</td>
+              <td>14/10/2026</td>
+              <td><span class="badge badge-success">Sellado</span></td>
+            </tr>
+            <tr>
+              <td><strong>🇯🇵 Japón</strong></td>
+              <td>Ramen Tonkotsu</td>
+              <td>02/11/2026</td>
+              <td><span class="badge badge-success">Sellado</span></td>
+            </tr>
+            <tr>
+              <td><strong>🇮🇳 India</strong></td>
+              <td>Chicken Tikka Masala</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">Pendiente</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="comp-desc">Tabla limpia con cabecera azul suave y badges integrados por fila.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VENTANA EMERGENTE / MODAL -->
+  <section class="ds-section" id="modales">
+    <div class="section-head">
+      <h2>6. Ventana Emergente (Modal)</h2>
+      <p>Diálogos de confirmación o desbloqueo de recompensas</p>
+    </div>
+
+    <div class="comp-box">
+      <div class="comp-header">
+        <div><span class="comp-id">COMP-20</span> <span class="comp-name">Modal de Recompensa / Confirmación</span></div>
+        <button class="btn btn-secondary" style="width:auto;padding:6px 12px;font-size:12px" type="button" onclick="openModal()">Probar modal en pantalla</button>
+      </div>
+
+      <div class="modal-preview-stage">
+        <div class="modal-box">
+          <div class="modal-emoji">🛂</div>
+          <h4>¡Nuevo sello en tu pasaporte!</h4>
+          <p>Has completado tu viaje gastronómico por <strong>México</strong>. Ya tienes 6 sellos acumulados en tu cuenta ATXM.</p>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" type="button">Cerrar</button>
+            <button class="btn btn-primary" type="button">Ver pasaporte</button>
+          </div>
+        </div>
+      </div>
+      <p class="comp-desc">Superposición oscura al 65% para centrar la atención en una única decisión del usuario.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>A TOMAR X MUNDO · Sistema de Diseño (Design System)</span>
+    <span>Proyecto Intermodular DAM · Fase de Diseño General</span>
+  </footer>
+</div>
+
+<!-- MODAL INTERACTIVO REAL -->
+<div class="modal-overlay" id="demo-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-emoji">🛂</div>
+    <h4>¡Pasaporte Gastronómico ATXM!</h4>
+    <p>Este es el comportamiento real de la ventana emergente <strong>COMP-20</strong> sobre la interfaz.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" type="button" onclick="closeModal()">Cerrar vista</button>
+      <button class="btn btn-primary" type="button" onclick="closeModal()">¡Entendido!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById('demo-modal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('demo-modal').classList.remove('open');
+}
+</script>
+</body>
+</html>

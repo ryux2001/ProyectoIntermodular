@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tomar X Mundo — Referencia visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#226982; --coral:#E14040; --sky:#C2EAF3;
+  --ink:#263238; --muted:#66757b; --paper:#f7fbfc; --white:#fff;
+  --line:#e4eef1; --shadow:0 18px 45px rgba(34,105,130,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.55}
+h1,h2,h3,.brand,.display{font-family:Poppins,Inter,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 24px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 0 28px}
+.brand{font-weight:800;letter-spacing:-1.5px;font-size:23px;color:var(--blue)}
+.brand span{color:var(--coral)}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--sky);padding:8px 12px;border-radius:99px}
+.hero{background:var(--blue);color:white;border-radius:28px;padding:48px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:rgba(194,234,243,.14);right:-85px;top:-120px}
+.hero .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--sky)}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.04;letter-spacing:-2.5px;max-width:720px;margin:14px 0}
+.hero h1 em{font-style:normal;color:#ffb5ad}
+.hero p{max-width:580px;color:#e3f4f8;font-size:16px;margin:0 0 25px}
+.cta{display:inline-block;background:var(--coral);color:white;text-decoration:none;padding:13px 20px;border-radius:12px;font-weight:700;box-shadow:0 7px 16px rgba(0,0,0,.12)}
+.section{margin-top:42px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:18px}
+.section h2{font-size:25px;letter-spacing:-.7px;margin:0;color:var(--blue)}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.palette{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.swatch{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.color{height:115px}
+.swatch-info{padding:15px}
+.swatch strong{display:block;font-size:14px}
+.swatch code{font-size:12px;color:var(--muted)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}
+.note h3{margin:0 0 8px;color:var(--blue);font-size:17px}
+.note p{margin:0;color:var(--muted);font-size:14px}
+.type-sample{background:var(--sky);border-radius:18px;padding:24px;margin-top:14px}
+.type-sample .big{font:700 34px/1.15 Poppins, sans-serif;letter-spacing:-1px;color:var(--blue)}
+.type-sample .small{margin-top:12px;font:400 15px/1.6 Inter,sans-serif}
+.app-area{display:grid;grid-template-columns:1fr 330px;gap:25px;align-items:center}
+.app-copy{color:var(--muted);font-size:14px;max-width:520px}
+.phone{background:#fff;border:8px solid #182a31;border-radius:34px;padding:16px;width:100%;max-width:330px;margin:auto;box-shadow:0 25px 55px rgba(25,55,66,.2)}
+.phone-top{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#50636a;padding:0 3px 14px}
+.app-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.app-logo{font:800 21px Poppins,sans-serif;color:var(--blue);letter-spacing:-1px}
+.app-logo span{color:var(--coral)}
+.avatar{width:34px;height:34px;background:var(--sky);border-radius:50%;display:grid;place-items:center}
+.welcome{background:var(--sky);border-radius:17px;padding:17px;margin-bottom:15px}
+.welcome small{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.1em}
+.welcome h3{font-size:21px;line-height:1.15;margin:5px 0;color:var(--blue)}
+.welcome p{font-size:11px;color:#42636d;margin:0}
+.food{height:126px;border-radius:15px;background:linear-gradient(135deg,#f7b76b,#e66a4d 55%,#a63f32);display:flex;align-items:center;justify-content:center;font-size:62px;margin-bottom:13px;position:relative;overflow:hidden}
+.food:after{content:"";position:absolute;width:160px;height:160px;border:2px solid rgba(255,255,255,.25);border-radius:50%}
+.card-title{font:700 16px Poppins,sans-serif;margin:0;color:var(--ink)}
+.card-desc{font-size:11px;color:var(--muted);margin:3px 0 12px}
+.pill{display:inline-block;background:#fff0ee;color:var(--coral);font-size:10px;font-weight:700;padding:5px 9px;border-radius:99px}
+.app-button{display:block;text-align:center;background:var(--coral);color:white;padding:11px;border-radius:11px;font-size:12px;font-weight:700;margin-top:13px}
+.nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:10px;color:#73848a}
+.nav b{color:var(--blue)}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.guide{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.guide .num{font:700 25px Poppins;color:var(--coral)}
+.guide h3{font-size:15px;color:var(--blue);margin:5px 0}
+.guide p{font-size:12px;color:var(--muted);margin:0}
+footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){
+ .wrap{padding:18px 15px 45px}.hero{padding:32px 24px}.palette{grid-template-columns:1fr}
+ .color{height:75px}.notes,.app-area,.guides{grid-template-columns:1fr}
+ .section-head{display:block}.section-head p{margin-top:5px}.app-area{gap:12px}
+}
+
+.payment-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.payment-card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 28px rgba(34,105,130,.06)}
+.payment-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.payment-kicker{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--blue)}
+.payment-card h3{font-size:19px;color:var(--blue);margin:7px 0 0}
+.payment-icon{width:42px;height:42px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:21px}
+.payment-line,.payment-total{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.payment-line strong,.payment-total strong{font-variant-numeric:tabular-nums}
+.payment-line.muted{color:var(--muted)}
+.payment-total{border:0;padding-top:18px;font-size:16px;font-weight:700}
+.payment-total strong{font:700 25px Poppins;color:var(--coral)}
+.payment-safe{font-size:11px;color:var(--muted);background:#f4fafb;border-radius:10px;padding:11px;margin:12px 0 0}
+.payment-form h3{margin-bottom:17px}
+.pay-option{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer}
+.pay-option:has(input:checked){border-color:var(--blue);background:#f2fafc}
+.pay-option input{accent-color:var(--blue)}
+.pay-symbol{font-size:21px}
+.pay-option b,.pay-option small{display:block}
+.pay-option b{font-size:12px}
+.pay-option small{font-size:10px;color:var(--muted);margin-top:2px}
+.payment-actions{display:flex;gap:10px;margin-top:20px}
+.payment-actions button{flex:1;border:0;border-radius:11px;padding:13px 10px;font:700 12px Inter,sans-serif;cursor:pointer;transition:transform .15s,filter .15s}
+.payment-actions button:hover{transform:translateY(-1px);filter:brightness(.97)}
+.btn-cancel{background:#edf3f5;color:var(--blue)}
+.btn-confirm{background:var(--coral);color:white;box-shadow:0 7px 15px rgba(225,64,64,.18)}
+.payment-feedback{min-height:18px;margin:12px 0 0;text-align:center;font-size:11px;color:var(--muted)}
+.payment-feedback.success{color:#23734c;font-weight:700}
+.payment-feedback.cancel{color:var(--coral);font-weight:700}
+@media(max-width:760px){.payment-layout{grid-template-columns:1fr}.payment-card{padding:19px}}
+
+
+.brand{display:flex;align-items:center;min-width:0}
+.brand-logo{display:block;width:150px;height:auto;max-height:76px;object-fit:contain;object-position:left center}
+.app-logo{display:flex;align-items:center}
+.app-logo-img{display:block;width:86px;height:auto;max-height:45px;object-fit:contain;object-position:left center}
+@media(max-width:760px){
+  .brand-logo{width:125px;max-height:64px}
+  .app-logo-img{width:78px;max-height:42px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><img class="brand-logo" src="data:image/webp;base64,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" alt="Logotipo ATXM de A Tomar X Mundo"></div>
+    <div class="tag">Referencia visual · propuesta</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Tu pasaporte gastronómico</div>
+      <h1>Come diferente.<br><em>Sabe a mundo.</em></h1>
+      <p>Descubre cada semana una nueva cultura a través de sus sabores. Una experiencia cercana, divertida y llena de ganas de explorar.</p>
+      <a class="cta" href="#app">Descubrir esta semana&nbsp; →</a>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Paleta de color</h2><p>Colores corporativos de la marca</p></div>
+      <div class="palette">
+        <div class="swatch"><div class="color" style="background:#226982"></div><div class="swatch-info"><strong>Azul petróleo</strong><code>#226982 · Color principal</code></div></div>
+        <div class="swatch"><div class="color" style="background:#E14040"></div><div class="swatch-info"><strong>Rojo coral</strong><code>#E14040 · Color de acento</code></div></div>
+        <div class="swatch"><div class="color" style="background:#C2EAF3"></div><div class="swatch-info"><strong>Azul claro</strong><code>#C2EAF3 · Color de apoyo</code></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Tipografía y estilo</h2><p>Propuesta para la interfaz digital</p></div>
+      <div class="notes">
+        <article class="note"><h3>Poppins · Títulos</h3><p>Una tipografía redondeada y expresiva para titulares, nombres de secciones y elementos que necesitan personalidad.</p></article>
+        <article class="note"><h3>Inter · Texto</h3><p>Una tipografía limpia y cómoda para descripciones, botones, etiquetas y textos pequeños de la aplicación.</p></article>
+      </div>
+      <div class="type-sample">
+        <div class="big">Hoy no toca lo de siempre.</div>
+        <div class="small">Explora nuevos platos, descubre otras culturas y encuentra tu próximo destino gastronómico.</div>
+      </div>
+    </section>
+
+    <section class="section" id="app">
+      <div class="section-head"><h2>Ejemplo aplicado a la app</h2><p>Vista conceptual de una pantalla de inicio</p></div>
+      <div class="app-area">
+        <div class="app-copy">
+          <p>La combinación de azul petróleo, coral y azul claro se traslada a una interfaz sencilla y reconocible. El azul estructura la navegación, el coral destaca las acciones principales y el azul claro aporta superficies suaves para tarjetas y bloques informativos.</p>
+          <p>Las esquinas redondeadas y los espacios amplios buscan una experiencia cercana y fácil de recorrer. Las fotografías de comida serían el principal recurso visual para transmitir variedad gastronómica.</p>
+          <p><strong>Nota:</strong> el identificador “ATXM” se representa aquí de forma tipográfica como referencia; debe sustituirse por el archivo oficial del logotipo reducido.</p>
+        </div>
+        <div class="phone">
+          <div class="phone-top"><span>9:41</span><span>●●●  ▰</span></div>
+          <div class="app-head"><div class="app-logo"><img class="app-logo-img" src="data:image/webp;base64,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" alt="Logotipo ATXM"></div><div class="avatar">🌍</div></div>
+          <div class="welcome"><small>Esta semana viajamos a...</small><h3>¡México!</h3><p>¿Preparado para descubrir nuevos sabores?</p></div>
+          <div class="food">🌮</div>
+          <span class="pill">DESTINO DE LA SEMANA</span>
+          <h3 class="card-title" style="margin-top:8px">Sabores que cuentan historias</h3>
+          <p class="card-desc">Descubre la gastronomía mexicana y consigue un nuevo sello en tu pasaporte.</p>
+          <div class="app-button">Explorar destino</div>
+          <div class="nav"><b>⌂ Inicio</b><span>⌕ Explorar</span><span>▣ Pasaporte</span><span>☺ Perfil</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="pago">
+      <div class="section-head"><h2>Ejemplo de proceso de pago</h2><p>Pantalla conceptual · acciones de demostración</p></div>
+      <div class="payment-layout">
+        <div class="payment-card">
+          <div class="payment-top">
+            <div>
+              <span class="payment-kicker">RESUMEN DE COMPRA</span>
+              <h3>Tu experiencia gastronómica</h3>
+            </div>
+            <span class="payment-icon">🧾</span>
+          </div>
+          <div class="payment-line"><span>Pasaporte gastronómico</span><strong>12,00 €</strong></div>
+          <div class="payment-line"><span>Acceso a experiencias</span><strong>3,00 €</strong></div>
+          <div class="payment-line muted"><span>Descuento de bienvenida</span><strong>−2,00 €</strong></div>
+          <div class="payment-total"><span>Total</span><strong>13,00 €</strong></div>
+          <p class="payment-safe">🔒 Pago de demostración. No se realizará ningún cargo.</p>
+        </div>
+        <div class="payment-card payment-form">
+          <span class="payment-kicker">DATOS DE PAGO</span>
+          <h3>Elige cómo pagar</h3>
+          <label class="pay-option"><input type="radio" name="payment" checked> <span class="pay-symbol">💳</span><span><b>Tarjeta bancaria</b><small>Visa · Mastercard</small></span></label>
+          <label class="pay-option"><input type="radio" name="payment"> <span class="pay-symbol">📱</span><span><b>Pago móvil</b><small>Servicio de pago compatible</small></span></label>
+          <label class="pay-option"><input type="radio" name="payment"> <span class="pay-symbol">🅿️</span><span><b>PayPal</b><small>Paga con tu cuenta</small></span></label>
+          <div class="payment-actions">
+            <button class="btn-cancel" type="button" onclick="paymentMessage('Has cancelado el proceso de pago.', 'cancel')">Cancelar</button>
+            <button class="btn-confirm" type="button" onclick="paymentMessage('¡Pedido confirmado! Esta es solo una simulación.', 'success')">Confirmar pago</button>
+          </div>
+          <p class="payment-feedback" id="payment-feedback" aria-live="polite">Revisa el resumen antes de confirmar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>Criterios de coherencia</h2><p>Reglas básicas para mantener una identidad consistente</p></div>
+      <div class="guides">
+        <article class="guide"><div class="num">01</div><h3>Color con función</h3><p>Usar cada color de forma consistente y reservar el coral para destacar acciones importantes.</p></article>
+        <article class="guide"><div class="num">02</div><h3>Jerarquía tipográfica</h3><p>Mantener títulos, subtítulos y texto general diferenciados y fáciles de leer.</p></article>
+        <article class="guide"><div class="num">03</div><h3>Imágenes protagonistas</h3><p>Priorizar fotografías gastronómicas atractivas y mantener iconos e ilustraciones en un estilo uniforme.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>A TOMAR X MUNDO · Sistema visual de referencia</span><span>Propuesta inicial · No sustituye al logotipo oficial</span></footer>
+</div>
+
+<script>
+function paymentMessage(message, type) {
+  const feedback = document.getElementById('payment-feedback');
+  feedback.textContent = message;
+  feedback.className = 'payment-feedback ' + type;
+}
+</script>
+</body>
+</html>

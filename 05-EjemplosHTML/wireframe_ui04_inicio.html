@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe UI-04 — Inicio (Simple)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --box: #e2e8f0;
+    --soft: #f8fafc;
+    --line: #64748b;
+    --strong: #1e293b;
+    --muted: #64748b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--bg);
+    color: var(--strong);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    display: grid;
+    place-items: center;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+  }
+
+  .title {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .sub {
+    margin: 0 0 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .phone {
+    background: var(--surface);
+    border: 2.5px solid var(--strong);
+    border-radius: 28px;
+    padding: 16px 15px;
+    text-align: left;
+  }
+
+  .top-sys {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+
+  /* Barra superior */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    border: 1.5px solid var(--strong);
+    background: var(--box);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .icons {
+    display: flex;
+    gap: 6px;
+  }
+
+  .icon-box {
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--strong);
+    background: var(--surface);
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+  }
+
+  /* Bloques wireframe */
+  .box {
+    border: 1.5px solid var(--strong);
+    border-radius: 8px;
+    padding: 12px 11px;
+    margin-bottom: 12px;
+    background: var(--surface);
+  }
+
+  .box.shaded {
+    background: var(--soft);
+  }
+
+  .box-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .skel {
+    height: 8px;
+    background: var(--box);
+    border-radius: 4px;
+    margin-bottom: 5px;
+  }
+
+  .skel.short { width: 60%; margin-bottom: 0; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 74px;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .img-ph {
+    border: 1.5px dashed var(--line);
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+      -45deg, #f8fafc, #f8fafc 5px, #e2e8f0 5px, #e2e8f0 10px
+    );
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .btn-ph {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: var(--strong);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .card-mini {
+    border: 1.5px solid var(--strong);
+    border-radius: 8px;
+    padding: 9px;
+  }
+
+  .card-mini .img-ph {
+    height: 54px;
+    margin-bottom: 7px;
+  }
+
+  .row-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .plus {
+    border: 1.5px solid var(--strong);
+    border-radius: 4px;
+    padding: 0 5px;
+  }
+
+  .bar {
+    height: 7px;
+    border: 1px solid var(--strong);
+    border-radius: 99px;
+    overflow: hidden;
+    background: var(--soft);
+  }
+
+  .bar > span {
+    display: block;
+    width: 60%;
+    height: 100%;
+    background: var(--strong);
+  }
+
+  .pill-btn {
+    border: 1.5px dashed var(--strong);
+    background: var(--soft);
+    border-radius: 7px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .tabbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    border-top: 1.5px solid var(--strong);
+    padding-top: 10px;
+    margin-top: 8px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .tabbar .active {
+    background: var(--box);
+    border: 1px solid var(--strong);
+    border-radius: 6px;
+    color: var(--strong);
+    font-weight: 800;
+    padding: 4px 0;
+  }
+
+  .tabbar div { padding: 4px 0; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="title">UI-04 · Inicio (Home)</h1>
+    <p class="sub">Wireframe de baja fidelidad · App móvil</p>
+
+    <div class="phone">
+      <div class="top-sys"><span>9:41</span><span>4G</span></div>
+
+      <div class="topbar">
+        <span>[LOGO] Inicio</span>
+        <div class="icons">
+          <div class="icon-box">🔔</div>
+          <div class="icon-box">🛒</div>
+        </div>
+      </div>
+
+      <div class="box shaded" style="padding:7px 10px;border-style:dashed;">
+        <div class="box-title" style="margin:0;font-size:11px;">
+          <span>Pedido activo</span>
+          <span>Ver →</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">
+          <span>Instituto de hoy</span>
+          <span style="font-size:10px;color:var(--muted)">Calendario →</span>
+        </div>
+        <div class="skel"></div>
+        <div class="skel short"></div>
+      </div>
+
+      <div class="box shaded">
+        <div class="hero-grid">
+          <div>
+            <div class="box-title" style="margin-bottom:4px;">País de la semana</div>
+            <div class="skel"></div>
+            <span class="btn-ph">Ver carta</span>
+          </div>
+          <div class="img-ph" style="height:74px;">[IMG]</div>
+        </div>
+      </div>
+
+      <div class="box-title" style="margin:8px 2px 6px;">
+        <span>Platos destacados</span>
+        <span style="font-size:10px;color:var(--muted)">Ver todos →</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-mini">
+          <div class="img-ph">[IMG]</div>
+          <div class="skel"></div>
+          <div class="row-foot"><span>€</span><span class="plus">+</span></div>
+        </div>
+        <div class="card-mini">
+          <div class="img-ph">[IMG]</div>
+          <div class="skel"></div>
+          <div class="row-foot"><span>€</span><span class="plus">+</span></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">
+          <span>Pasaporte</span>
+          <span style="font-size:10px;">6/10</span>
+        </div>
+        <div class="bar"><span></span></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:8px;">
+        <div class="pill-btn">Votar país</div>
+        <div class="pill-btn">Too Good To Go</div>
+      </div>
+
+      <nav class="tabbar" aria-label="Menú inferior">
+        <div class="active">Inicio</div>
+        <div>Explorar</div>
+        <div>Pasaporte</div>
+        <div>Perfil</div>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>

@@ -7,10 +7,19 @@ Este repositorio corresponde al **Proyecto Intermodular** sobre la foodtruck **"
 
 ### Estructura del repositorio
 - `00-Tareas/` — Enunciados de tareas y carpeta `Correcciones/`.
-- `01-A tomar por mundo org/` — Documentación organizativa del proyecto.
-- `02-A tomar x mundo programacion/` — Código fuente y recursos de la aplicación y web.
-- `03-Entregables por puntos/` — Entregables organizados por hitos/puntos.
+- `01-A tomar por mundo org/` — Documentación organizativa del proyecto (`ATomarXMundo.docx` y `Backups/`).
+- `02-A tomar x mundo programacion/` — Documentación completa de programación (`ATomarXMundo_Programacion_completo_corregido.docx`), código fuente y recursos de la aplicación y web, y `Backups/`.
+- `03-Entregables por puntos/` — Entregables individuales organizados por hitos/puntos.
 - `04-Obsidian/` — Vault de Obsidian para documentación, seguimiento y conocimiento del proyecto.
+- `05-EjemplosHTML/` — Referencias visuales y sistemas de diseño en HTML.
+- `06-Varios/` — Archivos varios de referencia que no corresponden a una carpeta específica.
+
+### Flujo de trabajo con documentación (`.docx`)
+- **Estado actual:** El proyecto se encuentra en fase de documentación (trabajando en el punto **09**, con correcciones pendientes en el **08** y revisión pendiente en el **07**).
+- **Doble formato sincronizado:**
+  - **Documento completo:** Un `.docx` maestro que reúne todos los apartados que se van agregando (`02-A tomar x mundo programacion/ATomarXMundo_Programacion_completo_corregido.docx` para DAM; `01-A tomar por mundo org/ATomarXMundo.docx` para organización).
+  - **Documentos separados por punto:** Un `.docx` independiente por cada punto (p. ej., solo punto 5, 7, 8, 9, etc.) ubicado en su subcarpeta de `03-Entregables por puntos/`.
+  - Cada vez que se cree, amplíe o corrija un punto, deben mantenerse alineados tanto el `.docx` individual del punto como la sección correspondiente del `.docx` completo.
 
 ---
 

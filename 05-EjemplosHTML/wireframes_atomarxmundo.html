@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframes ATXM (UI-01 a UI-22) — A Tomar X Mundo</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --box: #e2e8f0;
+    --soft: #f8fafc;
+    --line: #64748b;
+    --strong: #1e293b;
+    --muted: #64748b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 28px 20px 64px;
+    background: var(--bg);
+    color: var(--strong);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    line-height: 1.4;
+  }
+
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+
+  /* Cabecera del catálogo */
+  .page-head {
+    background: var(--surface);
+    border: 2px solid var(--strong);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .page-head h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+
+  .page-head p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .badge-doc {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--strong);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+
+  .toc {
+    background: var(--surface);
+    border: 1.5px solid var(--strong);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .toc-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-right: 6px;
+  }
+
+  .toc a {
+    text-decoration: none;
+    color: var(--strong);
+    background: var(--soft);
+    border: 1.5px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .toc a:hover {
+    background: var(--box);
+    border-color: var(--strong);
+  }
+
+  /* Lámina capturable para Word */
+  .sheet-block {
+    background: var(--surface);
+    border: 2px solid var(--strong);
+    border-radius: 16px;
+    padding: 22px 24px 26px;
+    margin-bottom: 30px;
+  }
+
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1.5px dashed var(--line);
+    flex-wrap: wrap;
+  }
+
+  .sheet-head h2 {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .sheet-head span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Grids de pantallas */
+  .phones-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .phones-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 340px);
+    justify-content: center;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .web-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .screen-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .screen-caption {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .screen-caption strong {
+    display: block;
+    font-size: 13.5px;
+  }
+
+  .screen-caption span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Marco móvil uniforme */
+  .phone {
+    width: 100%;
+    max-width: 340px;
+    min-height: 610px;
+    background: var(--surface);
+    border: 2.5px solid var(--strong);
+    border-radius: 26px;
+    padding: 15px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .phone-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-sys {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 10px;
+    padding: 0 3px;
+  }
+
+  /* Barra superior móvil */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border: 1.5px solid var(--strong);
+    background: var(--box);
+    border-radius: 8px;
+    margin-bottom: 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .icons {
+    display: flex;
+    gap: 5px;
+  }
+
+  .icon-box {
+    width: 23px;
+    height: 23px;
+    border: 1.5px solid var(--strong);
+    background: var(--surface);
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* Primitivas wireframe */
+  .box {
+    border: 1.5px solid var(--strong);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+
+  .box.shaded { background: var(--soft); }
+  .box.dashed { border-style: dashed; background: var(--soft); }
+
+  .box-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .muted-link {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .skel {
+    height: 8px;
+    background: var(--box);
+    border-radius: 4px;
+    margin-bottom: 5px;
+  }
+  .skel.w80 { width: 80%; }
+  .skel.w60 { width: 60%; }
+  .skel.w40 { width: 40%; }
+  .skel.last { margin-bottom: 0; }
+
+  .img-ph {
+    border: 1.5px dashed var(--line);
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+      -45deg, #f8fafc, #f8fafc 5px, #e2e8f0 5px, #e2e8f0 10px
+    );
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .btn-ph {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: 1.5px solid var(--strong);
+    background: var(--strong);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+
+  .btn-ph.inline {
+    display: inline-block;
+    width: auto;
+    padding: 5px 10px;
+    margin-bottom: 0;
+  }
+
+  .btn-ph.sec {
+    background: var(--surface);
+    color: var(--strong);
+  }
+
+  .btn-ph.dash {
+    background: var(--soft);
+    color: var(--strong);
+    border-style: dashed;
+  }
+
+  .field {
+    margin-bottom: 8px;
+  }
+
+  .field-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .input-ph {
+    height: 28px;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    background: var(--soft);
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.5px;
+    margin-bottom: 7px;
+  }
+
+  .sq {
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--strong);
+    border-radius: 3px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 9px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .rd {
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--strong);
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    font-size: 8px;
+    flex-shrink: 0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .chip {
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 3px 8px;
+    font-size: 9.5px;
+    font-weight: 600;
+    background: var(--soft);
+  }
+
+  .chip.on {
+    background: var(--strong);
+    color: #fff;
+    border-color: var(--strong);
+  }
+
+  .card-mini {
+    border: 1.5px solid var(--strong);
+    border-radius: 8px;
+    padding: 7px;
+  }
+
+  .card-mini .img-ph {
+    height: 46px;
+    margin-bottom: 6px;
+  }
+
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+  }
+
+  .plus {
+    border: 1.5px solid var(--strong);
+    border-radius: 4px;
+    padding: 0 5px;
+    font-weight: 700;
+  }
+
+  .bar {
+    height: 7px;
+    border: 1px solid var(--strong);
+    border-radius: 99px;
+    overflow: hidden;
+    background: var(--soft);
+  }
+
+  .bar > span {
+    display: block;
+    height: 100%;
+    background: var(--strong);
+  }
+
+  .pill-btn {
+    border: 1.5px dashed var(--strong);
+    background: var(--soft);
+    border-radius: 7px;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .stamp-ph {
+    border: 1.5px solid var(--strong);
+    border-radius: 6px;
+    padding: 6px 2px;
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+
+  .stamp-ph.empty {
+    border-style: dashed;
+    color: var(--muted);
+    background: var(--soft);
+  }
+
+  .slot {
+    border: 1.5px solid var(--strong);
+    border-radius: 6px;
+    padding: 5px 4px;
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+  .slot.on { background: var(--strong); color: #fff; }
+  .slot.off { border-style: dashed; color: var(--muted); background: var(--soft); }
+
+  /* Bottom Tab Bar */
+  .tabbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    border-top: 1.5px solid var(--strong);
+    padding-top: 8px;
+    margin-top: 8px;
+    text-align: center;
+    font-size: 9.5px;
+    color: var(--muted);
+  }
+  .tabbar div { padding: 4px 0; }
+  .tabbar .active {
+    background: var(--box);
+    border: 1px solid var(--strong);
+    border-radius: 6px;
+    color: var(--strong);
+    font-weight: 800;
+  }
+
+  /* Modal superpuesto en wireframe */
+  .modal-stage {
+    flex: 1;
+    background: #cbd5e1;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 12px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 8px;
+  }
+
+  .modal-card {
+    width: 100%;
+    background: var(--surface);
+    border: 2px solid var(--strong);
+    border-radius: 12px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+
+  /* Marco Navegador Web / Panel */
+  .browser {
+    width: 100%;
+    border: 2.5px solid var(--strong);
+    border-radius: 14px;
+    background: var(--surface);
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .browser:last-child { margin-bottom: 0; }
+
+  .browser-chrome {
+    background: var(--box);
+    border-bottom: 1.5px solid var(--strong);
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .dots { display: flex; gap: 4px; }
+  .dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--strong);
+    display: inline-block;
+  }
+
+  .url-bar {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .browser-body { padding: 14px; }
+
+  .web-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1.5px solid var(--strong);
+    border-radius: 8px;
+    background: var(--soft);
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .web-links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .panel-layout {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+    gap: 12px;
+  }
+
+  .sidebar {
+    border: 1.5px solid var(--strong);
+    border-radius: 8px;
+    background: var(--soft);
+    padding: 10px 8px;
+    font-size: 10.5px;
+  }
+
+  .side-item {
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .side-item.on {
+    background: var(--box);
+    border: 1px solid var(--strong);
+    color: var(--strong);
+    font-weight: 800;
+  }
+
+  .wf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    margin-top: 6px;
+  }
+  .wf-table th, .wf-table td {
+    border: 1px solid var(--line);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .wf-table th {
+    background: var(--box);
+    font-weight: 700;
+  }
+
+  @media (max-width: 1020px) {
+    .phones-3, .web-2 { grid-template-columns: 1fr; }
+    .phones-2 { grid-template-columns: 1fr; }
+    .panel-layout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="page-head">
+    <div>
+      <h1>Wireframes · A Tomar X Mundo (UI-01 a UI-22)</h1>
+      <p>Bocetos estructurales de baja fidelidad · App móvil, Web corporativa y Panel administrativo</p>
+    </div>
+    <span class="badge-doc">Fase de Diseño General · Punto 9</span>
+  </header>
+
+  <nav class="toc" aria-label="Índice de láminas">
+    <span class="toc-label">Láminas:</span>
+    <a href="#lamina-1">1. Acceso App (UI-01–03)</a>
+    <a href="#lamina-2">2. Descubrimiento y Ruta (UI-04–06)</a>
+    <a href="#lamina-3">3. Pedido y Pago (UI-07–09)</a>
+    <a href="#lamina-4">4. Seguimiento y Pasaporte (UI-10–12)</a>
+    <a href="#lamina-5">5. Modal y Perfil (UI-13–14)</a>
+    <a href="#lamina-6">6. Web Corporativa (UI-15–17)</a>
+    <a href="#lamina-7">7. Panel Operativo (UI-18–19)</a>
+    <a href="#lamina-8">8. Panel Dueño (UI-20–22)</a>
+  </nav>
+
+  <!-- =========================================================
+       LÁMINA 1: ACCESO APP (UI-01 a UI-03)
+       ========================================================= -->
+  <section class="sheet-block" id="lamina-1">
+    <div class="sheet-head">
+      <h2>1. Aplicación Móvil · Acceso y Registro</h2>
+      <span>UI-01 · UI-02 · UI-03 (Sin cliente invitado)</span>
+    </div>
+    <div class="phones-3">
+      <!-- UI-01 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-01 · Splash / Bienvenida</strong><span>Acceso obligatorio con cuenta</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="img-ph" style="height:210px;margin:20px 0 18px;">[IMG]<br>Logo ATXM + Ilustración</div>
+            <div style="text-align:center;margin-bottom:24px;">
+              <div style="font-size:15px;font-weight:800;margin-bottom:8px;">A Tomar X Mundo</div>
+              <div class="skel w80" style="margin:0 auto 5px;"></div>
+              <div class="skel w60" style="margin:0 auto;"></div>
+            </div>
+            <div class="box dashed" style="text-align:center;font-size:10px;">Requiere cuenta personal (14+ años)</div>
+          </div>
+          <div>
+            <span class="btn-ph">Crear cuenta</span>
+            <span class="btn-ph sec" style="margin-bottom:0;">Iniciar sesión</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- UI-02 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-02 · Inicio de Sesión</strong><span>Acceso y recuperación por correo</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>← Iniciar sesión</span><span>ATXM</span></div>
+            <div class="field">
+              <div class="field-lbl">Correo electrónico</div>
+              <div class="input-ph">usuario@correo.com</div>
+            </div>
+            <div class="field">
+              <div class="field-lbl">Contraseña</div>
+              <div class="input-ph"><span>••••••••</span><span>👁</span></div>
+            </div>
+            <div style="text-align:right;margin-bottom:14px;"><span class="muted-link" style="text-decoration:underline;">He olvidado mi contraseña</span></div>
+            <span class="btn-ph">Entrar</span>
+            <div class="box dashed" style="margin-top:16px;">
+              <div class="box-title">Recuperar contraseña</div>
+              <div class="skel w80"></div>
+              <div class="skel w60 last"></div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:10.5px;padding-top:8px;border-top:1px solid var(--box);">
+            ¿Sin cuenta? <strong>Crear cuenta →</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- UI-03 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-03 · Registro de Cliente</strong><span>Validación 14+ y privacidad</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>← Crear cuenta</span><span>ATXM</span></div>
+            <div class="field"><div class="field-lbl">Nombre</div><div class="input-ph">Nombre completo</div></div>
+            <div class="field"><div class="field-lbl">Correo electrónico</div><div class="input-ph">correo@ejemplo.com</div></div>
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="field"><div class="field-lbl">Contraseña (8+)</div><div class="input-ph">••••••</div></div>
+              <div class="field"><div class="field-lbl">Repetir</div><div class="input-ph">••••••</div></div>
+            </div>
+            <div class="field"><div class="field-lbl">Fecha de nacimiento (14+)</div><div class="input-ph"><span>dd / mm / aaaa</span><span>📅</span></div></div>
+            <div class="field"><div class="field-lbl">Centro habitual (opcional)</div><div class="input-ph"><span>Seleccionar centro</span><span>▾</span></div></div>
+            <div class="check-row"><span class="sq">✓</span><span>Acepto términos y política de privacidad</span></div>
+          </div>
+          <div>
+            <span class="btn-ph" style="margin-bottom:0;">Registrarse</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LÁMINA 2: DESCUBRIMIENTO Y RUTA (UI-04 a UI-06)
+       ========================================================= -->
+  <section class="sheet-block" id="lamina-2">
+    <div class="sheet-head">
+      <h2>2. Aplicación Móvil · Inicio, Carta y Calendario</h2>
+      <span>UI-04 · UI-05 · UI-06</span>
+    </div>
+    <div class="phones-3">
+      <!-- UI-04 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-04 · Inicio (Home)</strong><span>Tab 1 · Resumen diario</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar">
+              <span>[LOGO] Inicio</span>
+              <div class="icons"><div class="icon-box">🔔</div><div class="icon-box">🛒</div></div>
+            </div>
+            <div class="box dashed" style="padding:7px 10px;"><div class="box-title" style="margin:0;font-size:11px;"><span>Pedido activo</span><span>Ver →</span></div></div>
+            <div class="box">
+              <div class="box-title"><span>Instituto de hoy</span><span class="muted-link">Calendario →</span></div>
+              <div class="skel"></div><div class="skel w60 last"></div>
+            </div>
+            <div class="box shaded" style="display:grid;grid-template-columns:1fr 68px;gap:8px;align-items:center;">
+              <div>
+                <div class="box-title" style="margin-bottom:4px;">País de la semana</div>
+                <div class="skel"></div>
+                <span class="btn-ph inline" style="margin-top:4px;">Ver carta</span>
+              </div>
+              <div class="img-ph" style="height:64px;">[IMG]</div>
+            </div>
+            <div class="box-title" style="margin:2px 2px 6px;"><span>Platos destacados</span><span class="muted-link">Ver todos →</span></div>
+            <div class="grid-2">
+              <div class="card-mini"><div class="img-ph">[IMG]</div><div class="skel"></div><div class="row-between"><span>€</span><span class="plus">+</span></div></div>
+              <div class="card-mini"><div class="img-ph">[IMG]</div><div class="skel"></div><div class="row-between"><span>€</span><span class="plus">+</span></div></div>
+            </div>
+            <div class="box"><div class="box-title"><span>Pasaporte</span><span style="font-size:10px;">6/10</span></div><div class="bar"><span style="width:60%;"></span></div></div>
+            <div class="grid-2" style="margin-bottom:0;"><div class="pill-btn">Votar país</div><div class="pill-btn">Too Good To Go</div></div>
+          </div>
+          <nav class="tabbar"><div class="active">Inicio</div><div>Explorar</div><div>Pasaporte</div><div>Perfil</div></nav>
+        </div>
+      </div>
+
+      <!-- UI-05 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-05 · Carta Semanal / Explorar</strong><span>Tab 2 · Productos y menús</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>Carta · País semanal</span><div class="icons"><div class="icon-box">🛒</div></div></div>
+            <div class="input-ph" style="margin-bottom:8px;"><span>🔍 Buscar plato o ingrediente</span></div>
+            <div class="chips">
+              <span class="chip on">Todos</span><span class="chip">Menús</span><span class="chip">Platos</span><span class="chip">Sin gluten</span>
+            </div>
+            <div class="box shaded" style="padding:8px 10px;">
+              <div class="box-title"><span>Menús disponibles</span><span class="muted-link">3 opciones</span></div>
+              <div class="skel w80 last"></div>
+            </div>
+            <div class="grid-2">
+              <div class="card-mini"><div class="img-ph">[IMG]</div><div class="skel"></div><div class="row-between"><span>€</span><span class="plus">+</span></div></div>
+              <div class="card-mini"><div class="img-ph">[IMG]</div><div class="skel"></div><div class="row-between"><span>€</span><span class="plus">+</span></div></div>
+              <div class="card-mini"><div class="img-ph">[IMG]</div><div class="skel"></div><div class="row-between"><span>€</span><span class="plus">+</span></div></div>
+              <div class="card-mini" style="opacity:0.65;border-style:dashed;"><div class="img-ph">Agotado</div><div class="skel"></div><div class="row-between"><span>—</span></div></div>
+            </div>
+          </div>
+          <nav class="tabbar"><div>Inicio</div><div class="active">Explorar</div><div>Pasaporte</div><div>Perfil</div></nav>
+        </div>
+      </div>
+
+      <!-- UI-06 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-06 · Calendario de Centros</strong><span>Ruta semanal y horarios</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>← Ruta semanal</span><span>Horario</span></div>
+            <div class="box shaded">
+              <div class="box-title"><span>Hoy · Centro activo</span><span class="chip on" style="padding:2px 7px;">En servicio</span></div>
+              <div class="skel w80"></div>
+              <div class="skel w40 last"></div>
+            </div>
+            <div class="box" style="padding:8px 10px;"><div class="box-title"><span>Lunes · Centro 1</span><span class="muted-link">09:30–14:30</span></div><div class="skel w60 last"></div></div>
+            <div class="box" style="padding:8px 10px;"><div class="box-title"><span>Martes · Centro 2</span><span class="muted-link">09:30–14:30</span></div><div class="skel w60 last"></div></div>
+            <div class="box" style="padding:8px 10px;"><div class="box-title"><span>Miércoles · Centro 3</span><span class="muted-link">09:30–14:30</span></div><div class="skel w60 last"></div></div>
+            <div class="box dashed" style="padding:8px 10px;"><div class="box-title" style="margin:0;"><span>Jueves</span><span class="chip">Sin servicio</span></div></div>
+            <div class="box" style="padding:8px 10px;"><div class="box-title"><span>Viernes · Centro 5</span><span class="muted-link">09:30–14:30</span></div><div class="skel w60 last"></div></div>
+          </div>
+          <div class="box shaded" style="margin-bottom:0;padding:8px 10px;">
+            <div class="row-between"><strong>Avisos de llegada a mi centro</strong><span class="sq">✓</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LÁMINA 3: PEDIDO Y PAGO (UI-07 a UI-09)
+       ========================================================= -->
+  <section class="sheet-block" id="lamina-3">
+    <div class="sheet-head">
+      <h2>3. Aplicación Móvil · Configurador, Cesta y Reserva/Pago</h2>
+      <span>UI-07 · UI-08 · UI-09</span>
+    </div>
+    <div class="phones-3">
+      <!-- UI-07 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-07 · Detalle y Personalización</strong><span>Alérgenos, menús e ingredientes</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>← Detalle</span><span>[País]</span></div>
+            <div class="img-ph" style="height:105px;margin-bottom:10px;">[IMG] Fotografía del plato</div>
+            <div class="box-title"><span>Nombre del plato / menú</span><span>€</span></div>
+            <div class="skel"></div><div class="skel w60" style="margin-bottom:10px;"></div>
+            <div class="box shaded" style="padding:8px 10px;">
+              <div class="box-title"><span>Ingredientes y alérgenos</span><span>[!]</span></div>
+              <div class="skel w80 last"></div>
+            </div>
+            <div class="box" style="padding:8px 10px;">
+              <div class="box-title">Personalizar / Componentes</div>
+              <div class="check-row"><span class="sq">✓</span><span>Opción / Extra 1 (+€)</span></div>
+              <div class="check-row" style="margin-bottom:0;"><span class="sq"></span><span>Quitar ingrediente</span></div>
+            </div>
+          </div>
+          <div class="row-between" style="gap:8px;padding-top:6px;">
+            <span class="btn-ph sec inline" style="padding:7px 10px;">− 1 +</span>
+            <span class="btn-ph" style="margin-bottom:0;flex:1;">Añadir a la cesta</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- UI-08 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-08 · Cesta de Pedido</strong><span>Claustro (-10%), premios y habitual</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>← Cesta</span><span class="muted-link">Guardar habitual</span></div>
+            <div class="box">
+              <div class="row-between" style="margin-bottom:4px;"><strong>Artículo 1</strong><span>− 1 + · 🗑</span></div>
+              <div class="skel w60 last"></div>
+            </div>
+            <div class="box">
+              <div class="row-between" style="margin-bottom:4px;"><strong>Menú Pasaporte</strong><span>− 1 + · 🗑</span></div>
+              <div class="skel w60 last"></div>
+            </div>
+            <div class="field"><div class="field-lbl">Canjear recompensa</div><div class="input-ph"><span>Sin recompensa aplicada</span><span>▾</span></div></div>
+            <div class="check-row"><span class="sq">✓</span><span>Aplicar Tarjeta Claustro (-10 %)</span></div>
+            <div class="box shaded" style="margin-top:auto;">
+              <div class="row-between"><span>Subtotal</span><span>€</span></div>
+              <div class="row-between"><span>Descuentos</span><span>− €</span></div>
+              <div class="row-between" style="font-weight:800;margin-top:4px;border-top:1px solid var(--line);padding-top:4px;"><span>Total</span><span>€</span></div>
+            </div>
+          </div>
+          <span class="btn-ph" style="margin-bottom:0;">Elegir franja y reservar</span>
+        </div>
+      </div>
+
+      <!-- UI-09 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-09 · Reserva de Franja y Pago</strong><span>Franjas 10 min · Tarjeta o Efectivo</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>← Reserva y Pago</span><span>⏱ 09:58</span></div>
+            <div class="field"><div class="field-lbl">Centro y día (min. 30 min antes)</div><div class="input-ph"><span>Centro · Hoy</span><span>▾</span></div></div>
+            <div class="field-lbl">Franja de 10 min (máx. 25 pedidos)</div>
+            <div class="grid-3">
+              <div class="slot off">11:00 Llena</div>
+              <div class="slot on">11:10 ✓</div>
+              <div class="slot">11:20</div>
+              <div class="slot">11:30</div>
+              <div class="slot">11:40</div>
+              <div class="slot">11:50</div>
+            </div>
+            <div class="field-lbl" style="margin-top:4px;">Método de pago</div>
+            <div class="box" style="padding:8px 10px;">
+              <div class="check-row"><span class="rd">●</span><span>Tarjeta bancaria (Pasarela)</span></div>
+              <div class="check-row" style="margin-bottom:0;"><span class="rd"></span><span>Efectivo al recoger</span></div>
+            </div>
+            <div class="box shaded" style="margin-top:auto;padding:8px 10px;">
+              <div class="row-between"><strong>Total a pagar</strong><strong>€</strong></div>
+            </div>
+          </div>
+          <span class="btn-ph" style="margin-bottom:0;">Confirmar pedido</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LÁMINA 4: SEGUIMIENTO, PASAPORTE Y COMUNIDAD (UI-10 a UI-12)
+       ========================================================= -->
+  <section class="sheet-block" id="lamina-4">
+    <div class="sheet-head">
+      <h2>4. Aplicación Móvil · Seguimiento, Pasaporte y Comunidad</h2>
+      <span>UI-10 · UI-11 · UI-12</span>
+    </div>
+    <div class="phones-3">
+      <!-- UI-10 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-10 · Estado y Código</strong><span>Seguimiento y cancelación (60 min)</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>← Pedido #A48</span><span class="chip">En prep.</span></div>
+            <div class="box shaded" style="text-align:center;">
+              <div style="font-size:10px;color:var(--muted);font-weight:700;">CÓDIGO DE RECOGIDA</div>
+              <div style="font-size:18px;font-weight:800;letter-spacing:2px;margin:4px 0;">ATXM-482</div>
+              <div class="img-ph" style="width:68px;height:68px;margin:4px auto 0;">[QR]</div>
+            </div>
+            <div class="box">
+              <div class="box-title">Progreso del pedido</div>
+              <div class="bar" style="margin-bottom:6px;"><span style="width:55%;"></span></div>
+              <div class="row-between" style="font-size:9px;color:var(--muted);"><span>Recibido</span><span><strong>Preparando</strong></span><span>Listo</span><span>Entregado</span></div>
+            </div>
+            <div class="box">
+              <div class="box-title">Resumen</div>
+              <div class="skel w80"></div><div class="skel w60 last"></div>
+            </div>
+          </div>
+          <span class="btn-ph dash" style="margin-bottom:0;">Cancelar pedido (hasta 60 min)</span>
+        </div>
+      </div>
+
+      <!-- UI-11 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-11 · Pasaporte y Diploma</strong><span>Tab 3 · Sellos (5/10) y caducidad 30 jun.</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>Pasaporte</span><span style="font-size:10px;">Nº ATXM-842</span></div>
+            <div class="box shaded">
+              <div class="box-title"><span>Sellos coleccionados</span><span>6 / 10</span></div>
+              <div class="bar" style="margin-bottom:6px;"><span style="width:60%;"></span></div>
+              <div class="grid-4" style="margin-bottom:6px;">
+                <div class="stamp-ph">✓ P1</div><div class="stamp-ph">✓ P2</div><div class="stamp-ph">✓ P3</div><div class="stamp-ph">✓ P4</div>
+                <div class="stamp-ph">✓ P5</div><div class="stamp-ph">✓ P6</div><div class="stamp-ph empty">P7</div><div class="stamp-ph empty">P8</div>
+              </div>
+              <div style="font-size:9.5px;color:var(--muted);">Reinicia el 30 de junio · Premios conservados</div>
+            </div>
+            <div class="box" style="padding:8px 10px;">
+              <div class="box-title"><span>Recompensas</span><span class="chip on">1 disp.</span></div>
+              <div class="skel w80 last"></div>
+            </div>
+            <span class="btn-ph sec" style="padding:6px;">Ver Diploma de Viajero</span>
+          </div>
+          <nav class="tabbar"><div>Inicio</div><div>Explorar</div><div class="active">Pasaporte</div><div>Perfil</div></nav>
+        </div>
+      </div>
+
+      <!-- UI-12 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-12 · Comunidad y Votaciones</strong><span>Propuestas cada 5 semanas</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>← Comunidad</span><span class="chip">Cada 5 sem.</span></div>
+            <span class="btn-ph">+ Proponer país y comida</span>
+            <div class="box">
+              <div class="box-title"><span>Propuesta 1 · País</span><span class="chip on">Votado ✓</span></div>
+              <div class="skel w80" style="margin-bottom:6px;"></div>
+              <div class="bar"><span style="width:72%;"></span></div>
+            </div>
+            <div class="box">
+              <div class="box-title"><span>Propuesta 2 · País</span><span class="btn-ph sec inline" style="padding:2px 8px;font-size:9.5px;">Votar</span></div>
+              <div class="skel w80" style="margin-bottom:6px;"></div>
+              <div class="bar"><span style="width:44%;"></span></div>
+            </div>
+            <div class="box">
+              <div class="box-title"><span>Propuesta 3 · País</span><span class="btn-ph sec inline" style="padding:2px 8px;font-size:9.5px;">Votar</span></div>
+              <div class="skel w80" style="margin-bottom:6px;"></div>
+              <div class="bar"><span style="width:28%;"></span></div>
+            </div>
+          </div>
+          <div class="box dashed" style="margin-bottom:0;padding:7px 10px;font-size:10px;text-align:center;">
+            1 voto por propuesta · Ganadora publicada cada 5 semanas
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LÁMINA 5: MODAL Y PERFIL (UI-13 a UI-14)
+       ========================================================= -->
+  <section class="sheet-block" id="lamina-5">
+    <div class="sheet-head">
+      <h2>5. Aplicación Móvil · Ventana Modal y Perfil</h2>
+      <span>UI-13 (COMP-20) · UI-14</span>
+    </div>
+    <div class="phones-2">
+      <!-- UI-13 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-13 · Modal Emergente (COMP-20)</strong><span>Sellos, recompensas y confirmaciones</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="modal-stage">
+              <div class="modal-card">
+                <div class="img-ph" style="width:54px;height:54px;margin:0 auto 10px;border-radius:12px;">[ICON]</div>
+                <div style="font-size:14px;font-weight:800;margin-bottom:8px;">¡Nuevo sello / Confirmación!</div>
+                <div class="skel w80" style="margin:0 auto 5px;"></div>
+                <div class="skel w60" style="margin:0 auto 16px;"></div>
+                <div class="grid-2" style="margin-bottom:0;">
+                  <span class="btn-ph sec" style="margin:0;">Cerrar</span>
+                  <span class="btn-ph" style="margin:0;">Aceptar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:10px;color:var(--muted);">Superposición modal sobre pantalla activa</div>
+        </div>
+      </div>
+
+      <!-- UI-14 -->
+      <div class="screen-col">
+        <div class="screen-caption"><strong>UI-14 · Perfil, Preferencias e Historial</strong><span>Tab 4 · Datos, avisos y baja</span></div>
+        <div class="phone">
+          <div class="phone-body">
+            <div class="top-sys"><span>9:41</span><span>4G</span></div>
+            <div class="topbar"><span>Mi Perfil</span><span class="chip">Claustro</span></div>
+            <div class="box shaded" style="display:flex;align-items:center;gap:10px;">
+              <div class="img-ph" style="width:38px;height:38px;border-radius:50%;flex-shrink:0;">[AV]</div>
+              <div style="flex:1;"><div class="skel w80"></div><div class="skel w60 last"></div></div>
+            </div>
+            <div class="field"><div class="field-lbl">Centro habitual</div><div class="input-ph"><span>INS Bellvitge</span><span>▾</span></div></div>
+            <div class="box" style="padding:8px 10px;">
+              <div class="box-title">Preferencias y notificaciones</div>
+              <div class="check-row"><span class="sq">✓</span><span>Sin gluten / Preferencias carta</span></div>
+              <div class="check-row" style="margin-bottom:0;"><span class="sq">✓</span><span>Avisos de llegada y estado</span></div>
+            </div>
+            <div class="box" style="padding:8px 10px;">
+              <div class="box-title"><span>Historial y cestas</span><span class="muted-link">Ver todo →</span></div>
+              <div class="skel w80 last"></div>
+            </div>
+            <div class="grid-2" style="margin-top:auto;margin-bottom:0;">
+              <span class="btn-ph sec" style="margin:0;font-size:10px;">Cerrar sesión</span>
+              <span class="btn-ph dash" style="margin:0;font-size:10px;">Eliminar cuenta</span>
+            </div>
+          </div>
+          <nav class="tabbar"><div>Inicio</div><div>Explorar</div><div>Pasaporte</div><div class="active">Perfil</div></nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LÁMINA 6: WEB CORPORATIVA (UI-15 a UI-17)
+       ========================================================= -->
+  <section class="sheet-block" id="lamina-6">
+    <div class="sheet-head">
+      <h2>6. Página Web Corporativa Pública</h2>
+      <span>UI-15 · UI-16 · UI-17 (Escritorio)</span>
+    </div>
+
+    <!-- UI-15 -->
+    <div class="screen-caption" style="text-align:left;margin-bottom:8px;"><strong>UI-15 · Landing Corporativa Pública</strong> <span>Información, servicios/catering, carta y ruta pública</span></div>
+    <div class="browser">
+      <div class="browser-chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url-bar">https://atomarxmundo.es</div>
+      </div>
+      <div class="browser-body">
+        <div class="web-nav">
+          <span>[LOGO] A Tomar X Mundo</span>
+          <div class="web-links">
+            <span>Empresa</span><span>Servicios y Catering</span><span>Carta y Ruta</span><span>Contacto</span>
+            <span class="btn-ph sec inline" style="padding:4px 9px;font-size:10px;">Acceso personal</span>
+          </div>
+        </div>
+        <div class="box shaded" style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:center;">
+          <div>
+            <div style="font-size:15px;font-weight:800;margin-bottom:6px;">Propuesta gastronómica internacional</div>
+            <div class="skel w80"></div><div class="skel w60" style="margin-bottom:10px;"></div>
+            <span class="btn-ph inline">Solicitar catering / contacto</span>
+          </div>
+          <div class="img-ph" style="height:86px;">[IMG] Food Truck ATXM</div>
+        </div>
+        <div class="grid-3">
+          <div class="box" style="margin:0;"><div class="box-title">Sobre nosotros</div><div class="skel"></div><div class="skel w60 last"></div></div>
+          <div class="box" style="margin:0;"><div class="box-title">Servicios y Catering</div><div class="skel"></div><div class="skel w60 last"></div></div>
+          <div class="box" style="margin:0;"><div class="box-title">Carta y Ruta semanal</div><div class="skel"></div><div class="skel w60 last"></div></div>
+        </div>
+        <div class="row-between" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--box);font-size:10px;color:var(--muted);">
+          <span>Contacto: correo · teléfono</span>
+          <span>Aviso legal · Privacidad · Cookies</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI-16 y UI-17 -->
+    <div class="web-2">
+      <div>
+        <div class="screen-caption" style="text-align:left;margin-bottom:8px;"><strong>UI-16 · Contacto y Colaboración</strong> <span>Formularios públicos validados</span></div>
+        <div class="browser" style="margin-bottom:0;">
+          <div class="browser-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url-bar">atomarxmundo.es/contacto</div></div>
+          <div class="browser-body">
+            <div class="field"><div class="field-lbl">Tipo de consulta</div><div class="input-ph"><span>Contacto general / Solicitud colaboración</span><span>▾</span></div></div>
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="field"><div class="field-lbl">Nombre</div><div class="input-ph">Nombre</div></div>
+              <div class="field"><div class="field-lbl">Empresa / Centro</div><div class="input-ph">Opcional</div></div>
+            </div>
+            <div class="field"><div class="field-lbl">Correo y asunto</div><div class="input-ph">correo@empresa.es</div></div>
+            <div class="field"><div class="field-lbl">Mensaje</div><div class="input-ph" style="height:44px;align-items:flex-start;padding-top:6px;">Detalle de la solicitud...</div></div>
+            <div class="check-row"><span class="sq">✓</span><span>Acepto la política de privacidad · [Anti-spam]</span></div>
+            <span class="btn-ph" style="margin-bottom:0;">Enviar solicitud</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="screen-caption" style="text-align:left;margin-bottom:8px;"><strong>UI-17 · Acceso del Personal al Panel</strong> <span>Autenticación Trabajador / Dueño</span></div>
+        <div class="browser" style="margin-bottom:0;">
+          <div class="browser-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url-bar">atomarxmundo.es/panel-login</div></div>
+          <div class="browser-body" style="padding:26px 34px;">
+            <div class="box" style="margin-bottom:0;">
+              <div class="box-title" style="justify-content:center;font-size:13px;margin-bottom:10px;">Acceso Privado · Personal ATXM</div>
+              <div class="field"><div class="field-lbl">Correo corporativo</div><div class="input-ph">personal@atomarxmundo.es</div></div>
+              <div class="field"><div class="field-lbl">Contraseña</div><div class="input-ph">••••••••</div></div>
+              <div class="box dashed" style="font-size:9.5px;padding:6px 8px;">Bloqueo temporal tras 5 fallos · Sesión 30 min</div>
+              <span class="btn-ph" style="margin-bottom:8px;">Entrar al panel</span>
+              <div style="text-align:center;"><span class="muted-link">← Volver a la web pública</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LÁMINA 7: PANEL OPERATIVO (UI-18 y UI-19)
+       ========================================================= -->
+  <section class="sheet-block" id="lamina-7">
+    <div class="sheet-head">
+      <h2>7. Panel Administrativo · Operativa Diaria (Trabajador y Dueño)</h2>
+      <span>UI-18 · UI-19 (Tablet / Escritorio)</span>
+    </div>
+
+    <!-- UI-18 -->
+    <div class="screen-caption" style="text-align:left;margin-bottom:8px;"><strong>UI-18 · Cola de Pedidos y Entrega</strong> <span>Franjas de 10 min, cambios de estado, código y agotados</span></div>
+    <div class="browser">
+      <div class="browser-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url-bar">panel.atomarxmundo.es/pedidos</div></div>
+      <div class="browser-body">
+        <div class="panel-layout">
+          <aside class="sidebar">
+            <div class="side-item on">Cola de pedidos</div>
+            <div class="side-item">Pedido en camión</div>
+            <div style="margin:8px 4px 4px;font-size:9.5px;color:var(--muted);font-weight:700;">SOLO DUEÑO</div>
+            <div class="side-item">Productos y Cartas</div>
+            <div class="side-item">Pagos e Informes</div>
+            <div class="side-item">Cuentas y Web</div>
+          </aside>
+          <div>
+            <div class="row-between" style="margin-bottom:10px;">
+              <div class="chips" style="margin:0;"><span class="chip on">11:10 (14)</span><span class="chip">11:20 (9)</span><span class="chip">Agotados rápidos</span></div>
+              <span class="chip">● En línea · Trabajador</span>
+            </div>
+            <div class="web-2" style="gap:12px;">
+              <div class="box" style="margin:0;">
+                <div class="box-title"><span>Pedido #A48 · 11:10</span><span class="chip">Efectivo</span></div>
+                <div class="skel"></div><div class="skel w60" style="margin-bottom:8px;"></div>
+                <div class="grid-3" style="margin-bottom:0;">
+                  <span class="btn-ph sec" style="margin:0;padding:5px;font-size:9.5px;">Preparar</span>
+                  <span class="btn-ph" style="margin:0;padding:5px;font-size:9.5px;">Listo</span>
+                  <span class="btn-ph sec" style="margin:0;padding:5px;font-size:9.5px;">Entregar</span>
+                </div>
+              </div>
+              <div class="box shaded" style="margin:0;">
+                <div class="box-title">Detalle y validación de entrega</div>
+                <div class="skel w80"></div>
+                <div class="input-ph" style="margin-bottom:8px;"><span>Introducir código: ATXM-___</span><span>✓</span></div>
+                <span class="btn-ph" style="margin:0;">Validar código y cobrar efectivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI-19 -->
+    <div class="screen-caption" style="text-align:left;margin-bottom:8px;"><strong>UI-19 · Registro de Pedido Presencial en el Camión</strong> <span>Ventas directas sin app (no suman sellos)</span></div>
+    <div class="browser" style="margin-bottom:0;">
+      <div class="browser-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url-bar">panel.atomarxmundo.es/camion</div></div>
+      <div class="browser-body">
+        <div class="panel-layout">
+          <aside class="sidebar">
+            <div class="side-item">Cola de pedidos</div>
+            <div class="side-item on">Pedido en camión</div>
+            <div class="side-item">Cerrar sesión</div>
+          </aside>
+          <div class="web-2" style="gap:12px;">
+            <div class="grid-2" style="margin:0;">
+              <div class="card-mini"><div class="img-ph" style="height:36px;">[IMG]</div><div class="row-between"><span>Plato 1</span><span class="plus">+</span></div></div>
+              <div class="card-mini"><div class="img-ph" style="height:36px;">[IMG]</div><div class="row-between"><span>Menú</span><span class="plus">+</span></div></div>
+              <div class="card-mini"><div class="img-ph" style="height:36px;">[IMG]</div><div class="row-between"><span>Bebida</span><span class="plus">+</span></div></div>
+              <div class="card-mini"><div class="img-ph" style="height:36px;">[IMG]</div><div class="row-between"><span>Postre</span><span class="plus">+</span></div></div>
+            </div>
+            <div class="box shaded" style="margin:0;">
+              <div class="box-title"><span>Ticket presencial</span><span>Total: €</span></div>
+              <div class="skel w80"></div>
+              <div class="box dashed" style="font-size:9.5px;padding:5px 8px;">No suma sellos de pasaporte</div>
+              <div class="check-row"><span class="rd">●</span><span>Efectivo</span> <span class="rd" style="margin-left:10px;"></span><span>Tarjeta</span></div>
+              <span class="btn-ph" style="margin:0;">Registrar venta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LÁMINA 8: PANEL DEL DUEÑO (UI-20 a UI-22)
+       ========================================================= -->
+  <section class="sheet-block" id="lamina-8">
+    <div class="sheet-head">
+      <h2>8. Panel Administrativo · Gestión Exclusiva del Dueño</h2>
+      <span>UI-20 · UI-21 · UI-22</span>
+    </div>
+
+    <!-- UI-20 -->
+    <div class="screen-caption" style="text-align:left;margin-bottom:8px;"><strong>UI-20 · Gestión de Productos, Cartas y Rutas</strong> <span>Catálogo, propuesta ganadora (5 sem.) y franjas de 10 min</span></div>
+    <div class="browser">
+      <div class="browser-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url-bar">panel.atomarxmundo.es/admin/catalogo-rutas</div></div>
+      <div class="browser-body">
+        <div class="row-between" style="margin-bottom:10px;">
+          <div class="chips" style="margin:0;"><span class="chip on">Productos</span><span class="chip">Cartas y Menús</span><span class="chip">Rutas y Franjas (10 min / 25 max)</span></div>
+          <span class="btn-ph inline">+ Nuevo producto</span>
+        </div>
+        <table class="wf-table">
+          <thead><tr><th>Producto</th><th>Alérgenos</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody>
+            <tr><td>Tacos al Pastor</td><td>Gluten</td><td>11,50 €</td><td>Disponible</td><td>Editar · Agotar</td></tr>
+            <tr><td>Menú Pasaporte</td><td>Lácteos</td><td>12,90 €</td><td>Disponible</td><td>Editar</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UI-21 y UI-22 -->
+    <div class="web-2">
+      <div>
+        <div class="screen-caption" style="text-align:left;margin-bottom:8px;"><strong>UI-21 · Pagos, Devoluciones e Informes</strong></div>
+        <div class="browser" style="margin-bottom:0;">
+          <div class="browser-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url-bar">panel.atomarxmundo.es/admin/pagos-informes</div></div>
+          <div class="browser-body">
+            <div class="chips"><span class="chip on">Día</span><span class="chip">Semana</span><span class="chip">Mes</span></div>
+            <div class="grid-3">
+              <div class="box shaded" style="margin:0;text-align:center;"><strong style="font-size:12px;">Pedidos</strong><div class="skel w60" style="margin:4px auto 0;"></div></div>
+              <div class="box shaded" style="margin:0;text-align:center;"><strong style="font-size:12px;">Ingresos</strong><div class="skel w60" style="margin:4px auto 0;"></div></div>
+              <div class="box shaded" style="margin:0;text-align:center;"><strong style="font-size:12px;">Top plato</strong><div class="skel w60" style="margin:4px auto 0;"></div></div>
+            </div>
+            <table class="wf-table">
+              <thead><tr><th>Pedido</th><th>Método</th><th>Estado</th><th>Acción</th></tr></thead>
+              <tbody>
+                <tr><td>#A48</td><td>Efectivo</td><td>Pendiente</td><td>Confirmar</td></tr>
+                <tr><td>#A41</td><td>Tarjeta</td><td>Pagado</td><td>Devolver</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="screen-caption" style="text-align:left;margin-bottom:8px;"><strong>UI-22 · Cuentas, Clientes, Fidelización y Web</strong></div>
+        <div class="browser" style="margin-bottom:0;">
+          <div class="browser-chrome"><div class="dots"><span></span><span></span><span></span></div><div class="url-bar">panel.atomarxmundo.es/admin/gestion</div></div>
+          <div class="browser-body">
+            <div class="chips"><span class="chip on">Trabajadores</span><span class="chip">Clientes (Auditado)</span><span class="chip">Fidelización</span><span class="chip">Solicitudes Web</span></div>
+            <div class="box shaded" style="margin-bottom:8px;">
+              <div class="box-title"><span>Cuentas y solicitudes recientes</span><span class="btn-ph inline" style="padding:3px 8px;font-size:9.5px;">+ Cuenta</span></div>
+              <div class="skel w80"></div><div class="skel w60 last"></div>
+            </div>
+            <table class="wf-table">
+              <thead><tr><th>Elemento</th><th>Tipo</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Trabajador 1</td><td>Cuenta interna</td><td>Activa · Desactivar</td></tr>
+                <tr><td>Empresa Catering</td><td>Solicitud Web</td><td>En estudio ▾</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
